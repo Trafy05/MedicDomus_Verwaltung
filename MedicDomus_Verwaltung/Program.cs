@@ -1,41 +1,98 @@
+using MedicDomus_Verwaltung.Data;
+using MedicDomus_Verwaltung.Models;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("Frontend", policy =>
+        policy.WithOrigins("http://localhost:3000", "http://localhost:5173")
+            .AllowAnyHeader()
+            .AllowAnyMethod());
+});
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+
+    using var scope = app.Services.CreateScope();
+    var database = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await database.Database.EnsureCreatedAsync();
 }
 
 app.UseHttpsRedirection();
+app.UseCors("Frontend");
 
-var summaries = new[]
+app.MapGet("/api/patienten", async (AppDbContext database, CancellationToken cancellationToken) =>
 {
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
+    var patienten = await database.Patienten
+        .AsNoTracking()
+        .OrderBy(patient => patient.Name)
+        .ThenBy(patient => patient.Vorname)
+        .ToListAsync(cancellationToken);
 
-app.MapGet("/weatherforecast", () =>
+    return Results.Ok(patienten);
+});
+
+app.MapGet("/api/patienten/{id:int}", async (int id, AppDbContext database, CancellationToken cancellationToken) =>
+{
+    var patient = await database.Patienten.FindAsync([id], cancellationToken);
+    return patient is null ? Results.NotFound() : Results.Ok(patient);
+});
+
+app.MapPost("/api/patienten", async (PatientRequest request, AppDbContext database, CancellationToken cancellationToken) =>
+{
+    var patient = new Patient
     {
-        var forecast = Enumerable.Range(1, 5).Select(index =>
-                new WeatherForecast
-                (
-                    DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-                    Random.Shared.Next(-20, 55),
-                    summaries[Random.Shared.Next(summaries.Length)]
-                ))
-            .ToArray();
-        return forecast;
-    })
-    .WithName("GetWeatherForecast");
+        Name = request.Name,
+        Vorname = request.Vorname,
+        Straße = request.Straße,
+        Hausnummer = request.Hausnummer,
+        PLZ = request.PLZ,
+        Ort = request.Ort
+    };
+
+    database.Patienten.Add(patient);
+    await database.SaveChangesAsync(cancellationToken);
+    return Results.Created($"/api/patienten/{patient.Id}", patient);
+});
+
+app.MapPut("/api/patienten/{id:int}", async (int id, PatientRequest request, AppDbContext database, CancellationToken cancellationToken) =>
+{
+    var patient = await database.Patienten.FindAsync([id], cancellationToken);
+    if (patient is null)
+    {
+        return Results.NotFound();
+    }
+
+    patient.Name = request.Name;
+    patient.Vorname = request.Vorname;
+    patient.Straße = request.Straße;
+    patient.Hausnummer = request.Hausnummer;
+    patient.PLZ = request.PLZ;
+    patient.Ort = request.Ort;
+
+    await database.SaveChangesAsync(cancellationToken);
+    return Results.NoContent();
+});
+
+app.MapDelete("/api/patienten/{id:int}", async (int id, AppDbContext database, CancellationToken cancellationToken) =>
+{
+    var patient = await database.Patienten.FindAsync([id], cancellationToken);
+    if (patient is null)
+    {
+        return Results.NotFound();
+    }
+
+    database.Patienten.Remove(patient);
+    await database.SaveChangesAsync(cancellationToken);
+    return Results.NoContent();
+});
 
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
