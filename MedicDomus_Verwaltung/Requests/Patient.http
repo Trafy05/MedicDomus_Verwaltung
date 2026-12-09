@@ -1,0 +1,44 @@
+@id =
+
+### GET Patients
+GET {{BaseUrl}}/api/Patient
+Accept: application/json
+Content-Type: application/json
+
+### GET Patient
+GET {{BaseUrl}}/api/Patient/{{id}}
+Accept: application/json
+Content-Type: application/json
+
+### Add Patient
+POST {{BaseUrl}}/api/Patient
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Mustermann",
+  "vorname": "Max",
+  "straße": "Hauptstraße",
+  "hausnummer": "12a",
+  "plz": "12345",
+  "ort": "Berlin"
+}
+
+### Update Patient
+PUT {{BaseUrl}}/api/Patient
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Mustermann",
+  "vorname": "Maximilian",
+  "straße": "Hauptstraße",
+  "hausnummer": "12a",
+  "plz": "12345",
+  "ort": "Berlin"
+}
+
+### Delete Patient
+DELETE {{BaseUrl}}/api/Patient/{{id}}
+Accept: application/json
+Content-Type: application/json
