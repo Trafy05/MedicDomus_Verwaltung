@@ -33,7 +33,7 @@ if (app.Environment.IsDevelopment())
 
     using var scope = app.Services.CreateScope();
     var database = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    await database.Database.MigrateAsync();
+    await database.Database.EnsureCreatedAsync();
 }
 
 //app.UseHttpsRedirection();
