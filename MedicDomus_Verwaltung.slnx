@@ -1,6 +1,4 @@
 <Solution>
-  <Folder Name="/Solution Items/">
-    <File Path="README.md" />
-  </Folder>
+  <Folder Name="/Solution Items/" />
   <Project Path="MedicDomus_Verwaltung/MedicDomus_Verwaltung.csproj" />
 </Solution>
