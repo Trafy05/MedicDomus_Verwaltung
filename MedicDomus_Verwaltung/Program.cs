@@ -1,10 +1,15 @@
 using MedicDomus_Verwaltung.Data;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<Database>(c =>
+{
+    var config = c.GetRequiredService<IConfiguration>();
+    var connectionString = config.GetConnectionString("DefaultConnectionString")
+                           ?? throw new ArgumentNullException();
+    return new Database(connectionString);
+});
 
 builder.Services.AddCors(options =>
 {
@@ -30,10 +35,6 @@ if (app.Environment.IsDevelopment())
     {
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "MedicDomus V1");
     });
-
-    using var scope = app.Services.CreateScope();
-    var database = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    await database.Database.EnsureCreatedAsync();
 }
 
 //app.UseHttpsRedirection();
