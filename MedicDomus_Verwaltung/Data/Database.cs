@@ -42,6 +42,26 @@ public class Database
         await _connection.CloseAsync();
         return result;
     }
+
+    public async Task<ResultDto> PutPatient(Patient patient)
+    {
+        await _connection.OpenAsync();
+        var command = new MySqlCommand();
+        command.Connection = _connection;
+        var result = await PatientRepository.UpdatePatient(command, patient);
+        await _connection.CloseAsync();
+        return result;
+    }
+
+    public async Task<ResultDto> DeletePatient(int patientenNr)
+    {
+        await _connection.OpenAsync();
+        var command = new MySqlCommand();
+        command.Connection = _connection;
+        var result = await PatientRepository.RemovePatient(command, patientenNr);
+        await _connection.CloseAsync();
+        return result;
+    }
     
     #endregion
 }

@@ -11,7 +11,10 @@ public static class PatientRepository
         List<Patient> patients = new List<Patient>();
         try
         {
-            command.CommandText = @"SELECT * FROM patient";
+            command.CommandText = """
+                                  SELECT * 
+                                  FROM patient
+                                  """;
 
             await using (var reader = await command.ExecuteReaderAsync())
             {
@@ -46,7 +49,11 @@ public static class PatientRepository
     {
         try
         {
-            command.CommandText = @"SELECT * FROM patient WHERE PatientenNr = @patientenNr";
+            command.CommandText = """
+                                  SELECT * 
+                                  FROM patient 
+                                  WHERE PatientenNr = @patientenNr
+                                  """;
             command.Parameters.AddWithValue("@patientenNr", patientenNr);
         
             await using (var reader = await command.ExecuteReaderAsync())
@@ -83,7 +90,10 @@ public static class PatientRepository
         try
         {
             command.CommandText =
-                @"INSERT INTO patient VALUES (@patientenNr, @arztNr, @nachname, @vorname, @adresse, @hausNr, @plz, @ort)";
+                """
+                INSERT INTO patient 
+                VALUES (@patientenNr, @arztNr, @nachname, @vorname, @adresse, @hausNr, @plz, @ort)
+                """;
             
             command.Parameters.AddWithValue("@patientenNr", patient.PatientenNr);
             command.Parameters.AddWithValue("@arztNr", patient.ArztNr);
@@ -102,5 +112,53 @@ public static class PatientRepository
         {
             return Result.UnSuccess(500, e.Message);
         }
+    }
+
+    public static async Task<ResultDto> UpdatePatient(MySqlCommand command, Patient patient)
+    {
+        try
+        {
+            command.CommandText = """
+                                  UPDATE patient 
+                                  SET hausNr = @hausNr, nachname = @nachname, vorname = @vorname, postleitzahl = @plz, ort = @ort 
+                                  WHERE patientenNr = @patientenNr
+                                  """;
+            command.Parameters.AddWithValue("@patientenNr", patient.PatientenNr);
+            command.Parameters.AddWithValue("@hausNr", patient.HausNr);
+            command.Parameters.AddWithValue("@nachname", patient.Nachname);
+            command.Parameters.AddWithValue("@vorname", patient.Vorname);
+            command.Parameters.AddWithValue("@plz", patient.Postleitzahl);
+            command.Parameters.AddWithValue("@ort", patient.Ort);
+
+            int rowsAffect = await command.ExecuteNonQueryAsync();
+            Console.WriteLine($"Updated {rowsAffect} row(s).");
+            return Result.Success(200, model: patient);
+        }
+        catch (Exception e)
+        {
+            return Result.UnSuccess(500, e.Message);
+        }
+    }
+
+    public static async Task<ResultDto> RemovePatient(MySqlCommand command, int patientenNr)
+    {
+        try
+        {
+            command.CommandText = """
+                                  DELETE FROM patient 
+                                  WHERE patientenNr = @patientenNr
+                                  """;
+            command.Parameters.AddWithValue("@patientenNr", patientenNr);
+
+            int rowsAffected = await command.ExecuteNonQueryAsync();
+            if (rowsAffected == 0) return Result.UnSuccess(404, "Patient not found");
+            Console.WriteLine($"Removed {rowsAffected} row(s).");
+            return Result.Success(204);
+        }
+        catch (Exception e)
+        {
+            return Result.UnSuccess(500, e.Message);
+        }
+        
     }
 }

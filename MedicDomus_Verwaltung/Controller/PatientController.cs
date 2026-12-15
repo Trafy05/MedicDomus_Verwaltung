@@ -35,27 +35,32 @@ public class PatientController(Database database) : ControllerBase
         return StatusCode(result.StatusCode, result.Message);
     }
     
-    // [HttpPut("{id}")]
-    // public async Task<IActionResult> PutPatient(int id, Patient updatedPatient)
-    // {
-    //     var patient = await database.Patients.FirstOrDefaultAsync(p => p.Id == id);
-    //     if (patient == null) return NotFound();
-    //     patient.Hausnummer = updatedPatient.Hausnummer;
-    //     patient.Name = updatedPatient.Name;
-    //     patient.Vorname = updatedPatient.Vorname;
-    //     patient.PLZ = updatedPatient.PLZ;
-    //     patient.Ort = updatedPatient.Ort;
-    //     await database.SaveChangesAsync();
-    //     return Ok(patient);
-    // }
-    //
-    // [HttpDelete("{id}")]
-    // public async Task<IActionResult> DeletePatient(int id)
-    // {
-    //     var patient = await database.Patients.FirstOrDefaultAsync(p => p.Id == id);
-    //     if (patient == null) return NotFound();
-    //     database.Patients.Remove(patient);
-    //     await database.SaveChangesAsync();
-    //     return NoContent();
-    // }
+    [HttpPut("{id}")]
+    public async Task<IActionResult> PutPatient(int id, Patient updatedPatient)
+    {
+        var result = await database.GetPatient(id);
+        if (!result.Success) return StatusCode(result.StatusCode, result.Message);
+        Patient patient = (Patient)result.Object!;
+        patient.HausNr = updatedPatient.HausNr;
+        patient.Nachname = updatedPatient.Nachname;
+        patient.Vorname = updatedPatient.Vorname;
+        patient.Postleitzahl = updatedPatient.Postleitzahl;
+        patient.Ort = updatedPatient.Ort;
+        var update = await database.PutPatient(patient);
+        if (update.Success)
+            return Ok(update.Object);
+        return StatusCode(update.StatusCode, update.Message);
+    }
+    
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeletePatient(int id)
+    {
+        var result = await database.GetPatient(id);
+        if (!result.Success) return StatusCode(result.StatusCode, result.Message);
+        var patient = result.Object as Patient;
+        var delete = await database.DeletePatient(id);
+        if (delete.Success)
+            return NoContent();
+        return StatusCode(delete.StatusCode, delete.Message);
+    }
 }
