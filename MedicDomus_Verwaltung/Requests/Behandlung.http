@@ -1,0 +1,41 @@
+@id = 1
+
+### GET Behandlungen
+GET {{BaseUrl}}/api/Behandlung
+Accept: application/json
+Content-Type: application/json
+
+### GET Behandlung
+GET {{BaseUrl}}/api/Behandlung/{{id}}
+Accept: application/json
+Content-Type: application/json
+
+### Add Behandlung
+POST {{BaseUrl}}/api/Behandlung
+Accept: application/json
+Content-Type: application/json
+
+{
+  "patientenNr": 1,
+  "leistungsNr": 4,
+  "datum": "2025-01-05",
+  "preis": 30.50
+}
+
+### Update Behandlung
+PUT {{BaseUrl}}/api/Behandlung
+Accept: application/json
+Content-Type: application/json
+
+{
+  "behandlungsNr": 0,
+  "patientenNr": 1,
+  "leistungsNr": 4,
+  "datum": "2025-01-05",
+  "preis": 30.50
+}
+
+### Delete Behandlung
+DELETE {{BaseUrl}}/api/Behandlung/{{id}}
+Accept: application/json
+Content-Type: application/json

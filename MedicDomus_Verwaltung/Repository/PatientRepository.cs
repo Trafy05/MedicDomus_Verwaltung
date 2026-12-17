@@ -1,5 +1,6 @@
 using System.Data;
 using MedicDomus_Verwaltung.Models;
+using MedicDomus_Verwaltung.Models.Dtos;
 using MySql.Data.MySqlClient;
 
 namespace MedicDomus_Verwaltung.Repository;
@@ -85,17 +86,16 @@ public static class PatientRepository
         
     }
 
-    public static async Task<ResultDto> InsertPatient(MySqlCommand command, Patient patient)
+    public static async Task<ResultDto> InsertPatient(MySqlCommand command, PatientDto patient)
     {
         try
         {
             command.CommandText =
                 """
-                INSERT INTO patient 
-                VALUES (@patientenNr, @arztNr, @nachname, @vorname, @adresse, @hausNr, @plz, @ort)
+                INSERT INTO patient (arztNr, nachname, vorname, adresse, hausNr, plz, ort)
+                VALUES (@arztNr, @nachname, @vorname, @adresse, @hausNr, @plz, @ort)
                 """;
             
-            command.Parameters.AddWithValue("@patientenNr", patient.PatientenNr);
             command.Parameters.AddWithValue("@arztNr", patient.ArztNr);
             command.Parameters.AddWithValue("@nachname", patient.Nachname);
             command.Parameters.AddWithValue("@vorname", patient.Vorname);
@@ -120,13 +120,14 @@ public static class PatientRepository
         {
             command.CommandText = """
                                   UPDATE patient 
-                                  SET hausNr = @hausNr, nachname = @nachname, vorname = @vorname, postleitzahl = @plz, ort = @ort 
+                                  SET hausNr = @hausNr, nachname = @nachname, vorname = @vorname, postleitzahl = @plz, ort = @ort, adresse = @adresse 
                                   WHERE patientenNr = @patientenNr
                                   """;
             command.Parameters.AddWithValue("@patientenNr", patient.PatientenNr);
             command.Parameters.AddWithValue("@hausNr", patient.HausNr);
             command.Parameters.AddWithValue("@nachname", patient.Nachname);
             command.Parameters.AddWithValue("@vorname", patient.Vorname);
+            command.Parameters.AddWithValue("@adresse", patient.Adresse);
             command.Parameters.AddWithValue("@plz", patient.Postleitzahl);
             command.Parameters.AddWithValue("@ort", patient.Ort);
 

@@ -1,6 +1,8 @@
 using MedicDomus_Verwaltung.Data;
 using MedicDomus_Verwaltung.Models;
+using MedicDomus_Verwaltung.Models.Dtos;
 using Microsoft.AspNetCore.Mvc;
+
 
 namespace MedicDomus_Verwaltung.Controller;
 
@@ -27,7 +29,7 @@ public class PatientController(Database database) : ControllerBase
     }
     
     [HttpPost]
-    public async Task<IActionResult> AddPatient(Patient patient)
+    public async Task<IActionResult> AddPatient(PatientDto patient)
     {
         var result = await database.PostPatient(patient);
         if (result.Success)
@@ -57,7 +59,6 @@ public class PatientController(Database database) : ControllerBase
     {
         var result = await database.GetPatient(id);
         if (!result.Success) return StatusCode(result.StatusCode, result.Message);
-        var patient = result.Object as Patient;
         var delete = await database.DeletePatient(id);
         if (delete.Success)
             return NoContent();

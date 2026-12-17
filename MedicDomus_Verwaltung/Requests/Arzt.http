@@ -1,0 +1,37 @@
+@id = 1
+
+### GET Ärzte
+GET {{BaseUrl}}/api/Arzt
+Accept: application/json
+Content-Type: application/json
+
+### GET Arzt
+GET {{BaseUrl}}/api/Arzt/{{id}}
+Accept: application/json
+Content-Type: application/json
+
+### Add Arzt
+POST {{BaseUrl}}/api/Arzt
+Accept: application/json
+Content-Type: application/json
+
+{
+  "arztName": "Dr. med. Philipp Jakob",
+  "arztFaktor": 1.0
+}
+
+### Update Arzt
+PUT {{BaseUrl}}/api/Arzt
+Accept: application/json
+Content-Type: application/json
+
+{
+  "arztNr": 2,
+  "arztName": "Dr. med. Jonas Stauber",
+  "arztFaktor": 1.0
+}
+
+### Delete Arzt
+DELETE {{BaseUrl}}/api/Arzt/{{id}}
+Accept: application/json
+Content-Type: application/json

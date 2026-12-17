@@ -16,6 +16,7 @@ Accept: application/json
 Content-Type: application/json
 
 {
+  "arztNr": 1,
   "name": "Mustermann",
   "vorname": "Max",
   "straße": "Hauptstraße",
@@ -30,6 +31,8 @@ Accept: application/json
 Content-Type: application/json
 
 {
+  "patientenNr": 0,
+  "arztNr": 0,
   "name": "Mustermann",
   "vorname": "Maximilian",
   "straße": "Hauptstraße",

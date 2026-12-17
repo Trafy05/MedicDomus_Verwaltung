@@ -1,4 +1,5 @@
 <Solution>
   <Folder Name="/Solution Items/" />
+  <Project Path="MedicDomus_Importer/MedicDomus_Importer.csproj" />
   <Project Path="MedicDomus_Verwaltung/MedicDomus_Verwaltung.csproj" />
 </Solution>

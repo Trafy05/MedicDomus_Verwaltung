@@ -1,4 +1,5 @@
 using MedicDomus_Verwaltung.Models;
+using MedicDomus_Verwaltung.Models.Dtos;
 using MedicDomus_Verwaltung.Repository;
 using MySql.Data.MySqlClient;
 
@@ -33,7 +34,7 @@ public class Database
         return result;
     }
 
-    public async Task<ResultDto> PostPatient(Patient patient)
+    public async Task<ResultDto> PostPatient(PatientDto patient)
     {
         await _connection.OpenAsync();
         var command = new MySqlCommand();
@@ -59,6 +60,112 @@ public class Database
         var command = new MySqlCommand();
         command.Connection = _connection;
         var result = await PatientRepository.RemovePatient(command, patientenNr);
+        await _connection.CloseAsync();
+        return result;
+    }
+    
+    #endregion
+    
+    #region Aerzte
+    public async Task<ResultDto> GetAerzte()
+    {
+        await _connection.OpenAsync();
+        var command = new MySqlCommand();
+        command.Connection = _connection;
+        var result = await ArztRepository.SelectAerzte(command);
+        await _connection.CloseAsync();
+        return result;
+    }
+
+    public async Task<ResultDto> GetArzt(int arztNr)
+    {
+        await _connection.OpenAsync();
+        var command = new MySqlCommand();
+        command.Connection = _connection;
+        var result = await ArztRepository.SelectArzt(command, arztNr);
+        await _connection.CloseAsync();
+        return result;
+    }
+
+    public async Task<ResultDto> PostArzt(ArztDto arzt)
+    {
+        await _connection.OpenAsync();
+        var command = new MySqlCommand();
+        command.Connection = _connection;
+        var result = await ArztRepository.InsertArzt(command, arzt);
+        await _connection.CloseAsync();
+        return result;
+    }
+
+    public async Task<ResultDto> PutArzt(Arzt arzt)
+    {
+        await _connection.OpenAsync();
+        var command = new MySqlCommand();
+        command.Connection = _connection;
+        var result = await ArztRepository.UpdateArzt(command, arzt);
+        await _connection.CloseAsync();
+        return result;
+    }
+
+    public async Task<ResultDto> DeleteArzt(int arztNr)
+    {
+        await _connection.OpenAsync();
+        var command = new MySqlCommand();
+        command.Connection = _connection;
+        var result = await ArztRepository.RemoveArzt(command, arztNr);
+        await _connection.CloseAsync();
+        return result;
+    }
+    
+    #endregion
+    
+    #region Behandlungen
+    public async Task<ResultDto> GetBehandlungen()
+    {
+        await _connection.OpenAsync();
+        var command = new MySqlCommand();
+        command.Connection = _connection;
+        var result = await BehandlungsRepository.SelectBehandlungen(command);
+        await _connection.CloseAsync();
+        return result;
+    }
+
+    public async Task<ResultDto> GetBehandlung(int behandlungsNr)
+    {
+        await _connection.OpenAsync();
+        var command = new MySqlCommand();
+        command.Connection = _connection;
+        var result = await BehandlungsRepository.SelectBehandlung(command, behandlungsNr);
+        await _connection.CloseAsync();
+        return result;
+    }
+
+    public async Task<ResultDto> PostBehandlung(BehandlungDto behandlung)
+    {
+        await _connection.OpenAsync();
+        var command = new MySqlCommand();
+        command.Connection = _connection;
+        var result = await BehandlungsRepository.InsertBehandlung(command, behandlung);
+        await _connection.CloseAsync();
+        return result;
+    }
+
+    public async Task<ResultDto> PutBehandlung(Behandlung behandlung)
+    {
+        await _connection.OpenAsync();
+        var command = new MySqlCommand();
+        command.Connection = _connection;
+        var result = await BehandlungsRepository.UpdateBehandlung(command, behandlung);
+        await _connection.CloseAsync();
+        return result;
+    }
+
+    public async Task<ResultDto> DeleteBehandlung(int behandlungsNr)
+    {
+        await _connection.OpenAsync();
+        var command = new MySqlCommand();
+        command.Connection = _connection;
+        var result = await BehandlungsRepository.RemoveBehandlung(command, behandlungsNr);
         await _connection.CloseAsync();
         return result;
     }
