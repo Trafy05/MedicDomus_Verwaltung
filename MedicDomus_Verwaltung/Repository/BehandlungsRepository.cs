@@ -136,7 +136,7 @@ public static class BehandlungsRepository
         {
             command.CommandText = """
                                   DELETE FROM behandlung 
-                                  WHERE patientenNr = @behandlungsNr
+                                  WHERE behandlungsNr = @behandlungsNr
                                   """;
             command.Parameters.AddWithValue("@behandlungsNr", behandlungsNr);
 

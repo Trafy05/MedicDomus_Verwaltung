@@ -1,0 +1,37 @@
+@id = 1
+
+### GET Leistungen
+GET {{BaseUrl}}/api/Leistung
+Accept: application/json
+Content-Type: application/json
+
+### GET Leistung
+GET {{BaseUrl}}/api/Leistung/{{id}}
+Accept: application/json
+Content-Type: application/json
+
+### Add Leistung
+POST {{BaseUrl}}/api/Leistung
+Accept: application/json
+Content-Type: application/json
+
+{
+  "bezeichnung": "",
+  "abrechenbar": true
+}
+
+### Update Leistung
+PUT {{BaseUrl}}/api/Leistung
+Accept: application/json
+Content-Type: application/json
+
+{
+  "leistungsNr": 1,
+  "bezeichnung": "",
+  "abrechenbar": true
+}
+
+### Delete Leistung
+DELETE {{BaseUrl}}/api/Leistung/{{id}}
+Accept: application/json
+Content-Type: application/json

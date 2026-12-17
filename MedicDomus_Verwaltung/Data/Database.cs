@@ -119,6 +119,59 @@ public class Database
     
     #endregion
     
+    #region Leistungen
+    public async Task<ResultDto> GetLeistungen()
+    {
+        await _connection.OpenAsync();
+        var command = new MySqlCommand();
+        command.Connection = _connection;
+        var result = await BehandlungsRepository.SelectBehandlungen(command);
+        await _connection.CloseAsync();
+        return result;
+    }
+
+    public async Task<ResultDto> GetLeistung(int leistungsNr)
+    {
+        await _connection.OpenAsync();
+        var command = new MySqlCommand();
+        command.Connection = _connection;
+        var result = await LeistungsRepository.SelectLeistung(command, leistungsNr);
+        await _connection.CloseAsync();
+        return result;
+    }
+
+    public async Task<ResultDto> PostLeistung(LeistungDto leistung)
+    {
+        await _connection.OpenAsync();
+        var command = new MySqlCommand();
+        command.Connection = _connection;
+        var result = await LeistungsRepository.InsertLeistung(command, leistung);
+        await _connection.CloseAsync();
+        return result;
+    }
+
+    public async Task<ResultDto> PutLeistung(Leistung leistung)
+    {
+        await _connection.OpenAsync();
+        var command = new MySqlCommand();
+        command.Connection = _connection;
+        var result = await LeistungsRepository.UpdateLeistung(command, leistung);
+        await _connection.CloseAsync();
+        return result;
+    }
+
+    public async Task<ResultDto> DeleteLeistung(int leistungsNr)
+    {
+        await _connection.OpenAsync();
+        var command = new MySqlCommand();
+        command.Connection = _connection;
+        var result = await LeistungsRepository.RemoveLeistung(command, leistungsNr);
+        await _connection.CloseAsync();
+        return result;
+    }
+    
+    #endregion
+    
     #region Behandlungen
     public async Task<ResultDto> GetBehandlungen()
     {
